@@ -10,4 +10,4 @@ Vapor's Fluent ORM is the idiomatic way to interact with Postgres, but the app's
 Use Fluent for standard CRUD (Team, Member, Kit, Equipment, LoanRecord). Drop to raw SQL specifically for the FitMatch query.
 
 ## Consequences
-Fastest path for the boring parts, CRUD doesn't need hand-tuned SQL. The one place raw SQL is used is also the app's most interesting query, which is a deliberate choice, not a shortcut, and demonstrates both ORM fluency and the ability to write real SQL where it actually matters.
+Fastest path for the boring parts, CRUD doesn't need hand-tuned SQL. The one place raw SQL is used is also the app's most complex query, where hand-written SQL is clearer and easier to tune than an ORM chain.
