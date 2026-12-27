@@ -33,7 +33,7 @@ Don't re-derive or restate reasoning from those sources here, link to them.
 - Linting: `swift-format lint --recursive Sources/ Tests/` before committing
 - New architecturally-significant decision? Add an ADR to `/docs/adr`, don't
   just describe it in a PR and let the reasoning disappear into history
-- Pin GitHub Actions to a full commit SHA, with the version in a comment
+- Pin GitHub Actions to a full commit SHA, with the version in a comment. Exception: the shared workflows in `steel-ledger-infra` are called from `main`
 
 ## Current status
 Pre-scaffold. Epic 1, Weekend 1 (TSL-1: Vapor skeleton + Postgres/Fluent
