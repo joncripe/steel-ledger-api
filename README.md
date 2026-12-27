@@ -1,15 +1,19 @@
 # steel-ledger-api
-Remembers whose gauntlets you borrowed, even if you don't
 
-# architecture
+The API for The Steel Ledger. It remembers whose gauntlets you borrowed, even if you don't.
+
+**Stack:** Swift · Vapor · Fluent · Postgres
+
+- [What the project is and how the repos fit together](https://github.com/joncripe/steel-ledger-infra/blob/main/docs/scope.md)
+- [Full architecture diagram](https://github.com/joncripe/steel-ledger-infra#the-plan)
+- [Decisions](docs/adr/)
+
+## The plan
+
 ```mermaid
-graph TD
-    iOS[iOS App - SwiftUI] -->|REST| API[Vapor API]
-    Web[Web App - React] -->|REST| API
-    API --> DB[(Postgres - RDS)]
-    API --> S3[S3 - Equipment/Kit Photos]
-    API --> Secrets[Secrets Manager]
-    API -->|hosted on| AppRunner[App Runner]
-    CloudFront[CloudFront] --> S3
-    CloudFront --> Web
+graph LR
+    Clients[Web + iOS apps] -->|REST| API[Vapor API<br/>ECS Fargate]
+    API --> DB[(Postgres<br/>RDS)]
+    API --> SM[Secrets Manager]
+    API --> Google[Google sign-in]
 ```
