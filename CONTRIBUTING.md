@@ -4,17 +4,15 @@
 > TODO: fill in once the Vapor scaffold and `docker-compose.yml` exist.
 
 ## Branch naming
-`type/short-description`, e.g. `feat/fitmatch-endpoint`, `fix/overlap-check-edge-case`.
-
-Types: `feat`, `fix`, `chore`, `docs`, `refactor`, `test`.
+One branch per Jira ticket, named after the key (e.g. `TSL-1`). Small changes with no ticket use `type/short-description`, e.g. `fix/broken-link`.
 
 ## Commits
-`TSL-123 short summary`, e.g. `TSL-19 add FitMatch scoring for kit-level matches`.
+One squashed commit per ticket: `TSL-123 Past-tense summary`. Small changes with no ticket get a past-tense title only.
 
 ## Pull requests
-- Fill out the PR template
-- `main` is protected, CI must pass before merge
-- New architecturally-significant decision? Add an ADR to `/docs/adr`, don't just describe it in a PR
+- Fill out the PR template.
+- `main` is protected, so every change goes through a PR.
+- New architecturally significant decision? Add an ADR to [`docs/adr`](docs/adr), don't only describe it in a PR.
 
 ## Review
-Solo for now, self-review before merge, required by branch protection.
+Solo for now: self-review before merge. [CODEOWNERS](CODEOWNERS) requests review automatically once a second contributor joins.
