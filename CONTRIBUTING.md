@@ -1,7 +1,11 @@
 # Contributing
 
 ## Local setup
-> TODO: fill in once the Vapor scaffold and `docker-compose.yml` exist.
+There's no app to run yet. To start the local Postgres:
+
+```
+docker compose up -d
+```
 
 ## Branch naming
 One branch per Jira ticket, named after the key (e.g. `TSL-1`). Small changes with no ticket use `type/short-description`, e.g. `fix/broken-link`.
