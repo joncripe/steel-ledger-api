@@ -1,6 +1,6 @@
 # steel-ledger-api
 
-The API for The Steel Ledger. It remembers whose gauntlets you borrowed, even if you don't.
+The API for The Steel Ledger, a portal for an armored combat team. It remembers whose gauntlets you borrowed, even if you don't.
 
 **Stack:** Swift · Vapor · Fluent · Postgres
 
@@ -17,3 +17,5 @@ graph LR
     API --> SM[Secrets Manager]
     API --> Google[Google sign-in]
 ```
+
+Built so far: the design decisions and a local Postgres setup. The Vapor app is next.
