@@ -16,7 +16,7 @@ One squashed commit per ticket: `TSL-123 Past-tense summary`. Small changes with
 ## Pull requests
 - Fill out the PR template.
 - `main` is protected, so every change goes through a PR.
-- New architecturally significant decision? Add an ADR to [`docs/adr`](docs/adr), don't only describe it in a PR.
+- New architecturally significant decision? Add an ADR to [`docs/adr`](../docs/adr), don't only describe it in a PR.
 
 ## Review
 Solo for now: self-review before merge. [CODEOWNERS](CODEOWNERS) requests review automatically once a second contributor joins.
