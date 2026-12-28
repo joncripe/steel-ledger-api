@@ -19,3 +19,7 @@ graph LR
 ```
 
 Built so far: the design decisions and a local Postgres setup. The Vapor app is next.
+
+## Built with AI
+
+I build this with Claude Code as a coding assistant. I make the design decisions, review the changes, and own the result. The reasoning is in the [decision records](docs/adr/).
