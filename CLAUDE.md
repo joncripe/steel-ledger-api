@@ -14,7 +14,7 @@ The REST API for **The Steel Ledger**: Vapor (Swift), Fluent and Postgres, share
 
 ## Conventions
 
-- Setup, branches and commits: [CONTRIBUTING.md](./CONTRIBUTING.md)
+- Setup, branches and commits: [CONTRIBUTING.md](./.github/CONTRIBUTING.md)
 - Fluent for CRUD, raw SQL for the FitMatch query ([ADR 0001](./docs/adr/0001-fluent-vs-raw-sql.md)).
 - Sign-in is Google first and runs through this API. Sign in with Apple comes with the iOS features ([ADR 0003](./docs/adr/0003-sign-in-with-apple.md)).
 - Lint with `swift-format lint --recursive Sources/ Tests/` before committing.
