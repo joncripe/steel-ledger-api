@@ -11,7 +11,7 @@ docker compose up -d
 One branch per Jira ticket, named after the key (e.g. `TSL-1`). Small changes with no ticket use `type/short-description`, e.g. `fix/broken-link`.
 
 ## Commits
-One squashed commit per ticket: `TSL-123 Past-tense summary`. Small changes with no ticket get a past-tense title only.
+Past-tense title, no body. Work on a ticket starts with its key: `TSL-123 Past-tense summary`. Split a PR into one commit per logical change.
 
 ## Pull requests
 - Fill out the PR template.

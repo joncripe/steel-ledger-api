@@ -1,8 +1,10 @@
 # steel-ledger-api
 
+<img src=".github/crest.svg" alt="The Steel Ledger crest" align="right" width="110">
+
 The API for The Steel Ledger, a portal for an armored combat team. It remembers whose gauntlets you borrowed, even if you don't.
 
-**Stack:** Swift · Vapor · Fluent · Postgres
+**Stack:** Python · FastAPI · SQLAlchemy · Postgres
 
 - [What the project is and how the repos fit together](https://github.com/joncripe/steel-ledger-infra/blob/main/docs/scope.md)
 - [Full architecture diagram](https://github.com/joncripe/steel-ledger-infra#the-plan)
@@ -12,13 +14,25 @@ The API for The Steel Ledger, a portal for an armored combat team. It remembers 
 
 ```mermaid
 graph LR
-    Clients[Web + iOS apps] -->|REST| API[Vapor API<br/>ECS Fargate]
-    API --> DB[(Postgres<br/>RDS)]
-    API --> SM[Secrets Manager]
+    Web[Web app] -->|REST| API[Steel Ledger API]
+    App[iOS app] -->|REST| API
+    API --> DB[(Postgres)]
     API --> Google[Google sign-in]
+
+    classDef web fill:#3178c6,stroke:#c9a24b,stroke-width:2px,color:#fff
+    classDef ios fill:#f05138,stroke:#c9a24b,stroke-width:2px,color:#2b1d0e
+    classDef api fill:#238636,stroke:#c9a24b,stroke-width:2px,color:#fff
+    classDef data fill:#d4a72c,stroke:#7a5a1e,stroke-width:2px,color:#2b1d0e
+    classDef other fill:#f1e3c0,stroke:#8a6a35,stroke-width:2px,color:#2b1d0e
+    class Web web
+    class App ios
+    class API api
+    class DB data
+    class Google other
+    linkStyle default stroke:#a67c33,stroke-width:2px
 ```
 
-Built so far: the design decisions and a local Postgres setup. The Vapor app is next.
+Built so far: the design decisions and a local Postgres setup. The app itself is next.
 
 ## Built with AI
 
