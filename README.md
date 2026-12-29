@@ -3,6 +3,7 @@
 <img src=".github/crest.svg" alt="The Steel Ledger crest" align="right" width="110">
 
 [![CI](https://img.shields.io/github/actions/workflow/status/joncripe/steel-ledger-api/ci.yml?branch=main&event=push&label=CI&labelColor=434f5e)](https://github.com/joncripe/steel-ledger-api/actions/workflows/ci.yml)
+[![Coverage](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fjoncripe.github.io%2Fsteel-ledger-api%2Fdata.json&query=%24.sections%5B0%5D.points%5B-1%3A%5D.value&suffix=%25&label=coverage&labelColor=434f5e&color=d4a72c)](https://joncripe.github.io/steel-ledger-api/)
 
 The API for The Steel Ledger, a portal for an armored combat team. It remembers whose gauntlets you borrowed, even if you don't.
 

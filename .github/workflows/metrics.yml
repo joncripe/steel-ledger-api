@@ -13,7 +13,46 @@ on:
 permissions: {}
 
 jobs:
+  numbers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: steel_ledger
+          POSTGRES_PASSWORD: steel_ledger_dev
+          POSTGRES_DB: steel_ledger
+        ports:
+          - 127.0.0.1:5432:5432
+        options: >-
+          --health-cmd "pg_isready --host=127.0.0.1 --username=steel_ledger"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+      - run: uv run --locked poe test
+        env:
+          DATABASE_URL: postgresql+psycopg://steel_ledger:steel_ledger_dev@127.0.0.1:5432/steel_ledger
+      - run: bash scripts/coverage-metric.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: chickadee-metrics
+          path: .metrics/
+          include-hidden-files: true
+          if-no-files-found: error
+
   metrics:
+    needs: numbers
+    if: ${{ !cancelled() }}
     permissions:
       actions: read
       contents: read
@@ -21,7 +60,9 @@ jobs:
       id-token: write
     uses: mostlybirds/chickadee/.github/workflows/publish-with-logs.yml@v1
     with:
+      # README badge reads first section
       sections: |
+        .metrics/coverage.json
         build-health
         claude-code-cost workflow=claude-review.yml
       start-new-history: ${{ inputs.start-new-history || false }}
