@@ -2,6 +2,8 @@
 
 <img src=".github/crest.svg" alt="The Steel Ledger crest" align="right" width="110">
 
+[![CI](https://img.shields.io/github/actions/workflow/status/joncripe/steel-ledger-api/ci.yml?branch=main&event=push&label=CI&labelColor=434f5e)](https://github.com/joncripe/steel-ledger-api/actions/workflows/ci.yml)
+
 The API for The Steel Ledger, a portal for an armored combat team. It remembers whose gauntlets you borrowed, even if you don't.
 
 **Stack:** Python · FastAPI · SQLAlchemy · Postgres
