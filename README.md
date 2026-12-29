@@ -14,10 +14,9 @@ The API for The Steel Ledger, a portal for an armored combat team. It remembers 
 
 ```mermaid
 graph LR
-    Web[Web app] -->|REST| API[Python API<br/>ECS Fargate]
+    Web[Web app] -->|REST| API[Steel Ledger API]
     App[iOS app] -->|REST| API
-    API --> DB[(Postgres<br/>RDS)]
-    API --> SM[Secrets Manager]
+    API --> DB[(Postgres)]
     API --> Google[Google sign-in]
 
     classDef web fill:#3178c6,stroke:#c9a24b,stroke-width:2px,color:#fff
@@ -28,12 +27,12 @@ graph LR
     class Web web
     class App ios
     class API api
-    class DB,SM data
+    class DB data
     class Google other
     linkStyle default stroke:#a67c33,stroke-width:2px
 ```
 
-Built so far: the design decisions and a local Postgres setup. The Python app is next.
+Built so far: the design decisions and a local Postgres setup. The app itself is next.
 
 ## Built with AI
 
