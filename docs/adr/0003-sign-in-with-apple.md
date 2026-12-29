@@ -1,7 +1,7 @@
 # ADR 0003: Sign in with Apple over a managed auth service
 
 ## Status
-Accepted for the iOS app. Google sign-in comes first, with the web client. See the [project scope](https://github.com/joncripe/steel-ledger-infra/blob/main/docs/scope.md).
+Accepted for the iOS app. A Python library replaces `vapor/jwt` since [ADR 0008](0008-python-fastapi.md). Google sign-in comes first, with the web client. See the [project scope](https://github.com/joncripe/steel-ledger-infra/blob/main/docs/scope.md).
 
 ## Context
 The app needs auth with minimal account-management overhead. Options considered: Sign in with Apple (identity only, no password storage) and a managed service like Supabase Auth (which would also double as a hosted Postgres layer).

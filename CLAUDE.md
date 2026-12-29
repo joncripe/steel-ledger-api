@@ -2,7 +2,7 @@
 
 ## What this repo is
 
-The REST API for **The Steel Ledger**: Vapor (Swift), Fluent and Postgres, shared by the web and iOS apps.
+The REST API for **The Steel Ledger**: Python (FastAPI), SQLAlchemy and Postgres, shared by the web and iOS apps.
 
 ## Where the "why" lives
 
@@ -15,9 +15,9 @@ The REST API for **The Steel Ledger**: Vapor (Swift), Fluent and Postgres, share
 ## Conventions
 
 - Setup, branches and commits: [CONTRIBUTING.md](./.github/CONTRIBUTING.md)
-- Fluent for CRUD, raw SQL for the FitMatch query ([ADR 0001](./docs/adr/0001-fluent-vs-raw-sql.md)).
+- SQLAlchemy for CRUD, raw SQL for the FitMatch query ([ADR 0008](./docs/adr/0008-python-fastapi.md)).
 - Sign-in is Google first and runs through this API. Sign in with Apple comes with the iOS features ([ADR 0003](./docs/adr/0003-sign-in-with-apple.md)).
-- There's no app code yet. Once there is, lint with `swift format lint --strict --recursive Sources/ Tests/` before committing.
-- Each feature gets its own folder, `Sources/App/Features/<Name>/`, holding its routes, models and migrations.
+- There's no app code yet. Once there is, run Ruff, mypy, import-linter and the tests before committing.
+- Each feature gets its own folder, `src/steel_ledger_api/features/<name>/`, holding its routes and models. Migrations share one history in `migrations/`.
 - AWS resources are defined in `steel-ledger-infra`, not here.
 - Public repo: never commit `.env` files, keys or tokens.

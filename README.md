@@ -4,7 +4,7 @@
 
 The API for The Steel Ledger, a portal for an armored combat team. It remembers whose gauntlets you borrowed, even if you don't.
 
-**Stack:** Swift · Vapor · Fluent · Postgres
+**Stack:** Python · FastAPI · SQLAlchemy · Postgres
 
 - [What the project is and how the repos fit together](https://github.com/joncripe/steel-ledger-infra/blob/main/docs/scope.md)
 - [Full architecture diagram](https://github.com/joncripe/steel-ledger-infra#the-plan)
@@ -14,7 +14,7 @@ The API for The Steel Ledger, a portal for an armored combat team. It remembers 
 
 ```mermaid
 graph LR
-    Web[Web app] -->|REST| API[Vapor API<br/>ECS Fargate]
+    Web[Web app] -->|REST| API[Python API<br/>ECS Fargate]
     App[iOS app] -->|REST| API
     API --> DB[(Postgres<br/>RDS)]
     API --> SM[Secrets Manager]
@@ -33,7 +33,7 @@ graph LR
     linkStyle default stroke:#a67c33,stroke-width:2px
 ```
 
-Built so far: the design decisions and a local Postgres setup. The Vapor app is next.
+Built so far: the design decisions and a local Postgres setup. The Python app is next.
 
 ## Built with AI
 

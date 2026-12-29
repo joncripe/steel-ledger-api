@@ -1,7 +1,7 @@
 # ADR 0001: Fluent for CRUD, raw SQL for FitMatch
 
 ## Status
-Accepted
+Accepted. SQLAlchemy replaces Fluent since [ADR 0008](0008-python-fastapi.md). FitMatch is still raw SQL.
 
 ## Context
 Vapor's Fluent ORM is the idiomatic way to interact with Postgres, but FitMatch is a range-matching query (finding Equipment whose FitSpec min/max ranges contain a Member's measurements) that's awkward to express cleanly through an ORM query builder.
