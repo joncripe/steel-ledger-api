@@ -16,11 +16,13 @@ Options considered:
 ## Decision
 - **Python with FastAPI.** Requests and responses are checked against typed models.
 - **SQLAlchemy for CRUD and Alembic for migrations.** FitMatch stays raw SQL, for the reasons in ADR 0001.
+- **Database access is sync.** Plain `def` routes run in FastAPI's thread pool, so a slow query doesn't block other requests. Async would add its own session rules and test setup, which isn't worth it for one team's traffic.
 - **uv** pins the Python version and the packages.
-- **Ruff** lints and formats, **mypy** checks types in strict mode, and **import-linter** stops features importing each other. All three run in CI.
+- **Ruff** lints and formats, **mypy** checks types in strict mode, and **import-linter** stops features importing each other. All three run in CI, with a small test for the [comment rule](https://github.com/joncripe/steel-ledger-infra/blob/main/docs/deterministic-checks.md#comments), which Ruff can't check.
 
 ## Consequences
 - The language is new to the project, so this repo needs its own lint and type checks.
 - Types aren't checked when the code runs, except where data enters or leaves through FastAPI. The strict mypy check in CI has to stay required.
+- Each request waiting on the database holds a thread. If that becomes the limit, async needs a new decision.
 - FastAPI generates the OpenAPI file from the code. CI has to compare it with the committed copy, so the contract can't change unnoticed.
 - No other repo has to change. The API still ships as a container image and answers over HTTPS, as the [contracts](https://github.com/joncripe/steel-ledger-infra/blob/main/docs/scope.md#contracts) say.

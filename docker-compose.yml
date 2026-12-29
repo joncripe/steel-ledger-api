@@ -1,8 +1,6 @@
-version: '3.8'
-
 services:
   postgres:
-    image: postgres:16
+    image: postgres:18
     container_name: steel-ledger-postgres
     restart: unless-stopped
     environment:
@@ -10,9 +8,14 @@ services:
       POSTGRES_PASSWORD: steel_ledger_dev
       POSTGRES_DB: steel_ledger
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "--host=127.0.0.1", "--username=steel_ledger"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
 
 volumes:
   postgres_data:
