@@ -7,8 +7,9 @@
 
 The API for The Steel Ledger, a portal for an armored combat team. It remembers whose gauntlets you borrowed, even if you don't.
 
-**Stack:** Python · FastAPI · SQLAlchemy · Postgres
+**Stack:** Python · FastAPI · SQLAlchemy · Alembic · Postgres · uv · Ruff · mypy · pytest · GitHub Actions
 
+- [Run it locally](.github/CONTRIBUTING.md#local-setup)
 - [What the project is and how the repos fit together](https://github.com/joncripe/steel-ledger-infra/blob/main/docs/scope.md)
 - [Full architecture diagram](https://github.com/joncripe/steel-ledger-infra#the-plan)
 - [Decisions](docs/adr/)
@@ -36,7 +37,13 @@ graph LR
     linkStyle default stroke:#a67c33,stroke-width:2px
 ```
 
-Built so far: the design decisions and a local Postgres setup. The app itself is next.
+Built so far: an app that connects to Postgres, its first migration, and the checks every PR runs. Features are next.
+
+## How changes ship
+
+PR → checks → merge to main
+
+PR checks: `Ruff` · `mypy` · `import-linter` · `pytest`
 
 ## Built with AI
 
