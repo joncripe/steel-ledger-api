@@ -20,6 +20,13 @@ The tests need Postgres, which `uv run poe db` starts. They use their own databa
 
 After changing a model, run `uv run alembic revision --autogenerate -m "add events"`. `poe dev` applies it.
 
+## Deploys
+Merging to `main` deploys to [dev](https://api.dev.steelledger.app/hello-there). For anything else, use Actions → CI → Run workflow. `dev` accepts any branch, but `stage` and `prod` only accept `main`, and only a commit that dev has already built.
+
+A deploy migrates the database first, while the old version is still running. So each migration has to work with the version before it. Don't deploy a branch with an unmerged migration to dev, because every deploy from `main` then fails until that migration is merged.
+
+To roll back, revert the code on `main`, but keep its models and migrations. The database has already run them, so the checks or the next deploy fail without them. If the new version doesn't start, ECS goes back to the old one by itself.
+
 ## Branch naming
 One branch per Jira ticket, named after the key (e.g. `TSL-1`). Small changes with no ticket use `type/short-description`, e.g. `fix/broken-link`.
 
