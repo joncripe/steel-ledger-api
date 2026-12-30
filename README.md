@@ -41,7 +41,7 @@ Built so far: a container that connects to Postgres, its first migration, and th
 
 ## How changes ship
 
-PR → checks → merge to main
+PR → checks → merge to main → dev migrates and deploys → smoke test → click to promote stage / prod
 
 PR checks: `Ruff` · `mypy` · `import-linter` · `pytest`
 
