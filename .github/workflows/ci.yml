@@ -52,6 +52,11 @@ jobs:
           DATABASE_URL: postgresql+psycopg://steel_ledger:steel_ledger_dev@127.0.0.1:5432/steel_ledger
       - run: docker build .
 
+  comments:
+    permissions:
+      contents: read
+    uses: mostlybirds/pebble/.github/workflows/comments.yml@cf5badd06c45933251fac19a96a90aac2638435b
+
   deploy:
     name: deploy
     needs: check
