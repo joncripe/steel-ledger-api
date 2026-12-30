@@ -6,6 +6,7 @@ license = "PolyForm-Noncommercial-1.0.0"
 requires-python = "==3.14.*"
 dependencies = [
     "alembic>=1.20.1",
+    "boto3>=1.45.10",
     "fastapi>=0.170.4",
     "psycopg[binary]>=3.3.11",
     "pydantic-settings>=2.16.4",
@@ -15,6 +16,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "boto3-stubs[secretsmanager]>=1.45.8",
     "httpx2>=2.18.4",
     "import-linter>=2.18",
     "mypy>=2.5.0",
@@ -47,7 +49,7 @@ check = ["lock", "lint", "format-check", "types", "imports", "test"]
 select = ["A", "B", "C4", "E", "ERA", "F", "FAST", "I", "N", "PT", "PTH", "RUF", "S", "SIM", "UP", "W"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101", "S603"]
+"tests/**" = ["S101", "S106", "S603"]
 
 [tool.mypy]
 strict = true

@@ -37,7 +37,7 @@ graph LR
     linkStyle default stroke:#a67c33,stroke-width:2px
 ```
 
-Built so far: an app that connects to Postgres, its first migration, and the checks every PR runs. Features are next.
+Built so far: a container that connects to Postgres, its first migration, and the checks every PR runs. Hosting on AWS is next, then features.
 
 ## How changes ship
 
