@@ -18,7 +18,7 @@ Options considered:
 - **SQLAlchemy for CRUD and Alembic for migrations.** FitMatch stays raw SQL, for the reasons in ADR 0001.
 - **Database access is sync.** Plain `def` routes run in FastAPI's thread pool, so a slow query doesn't block other requests. Async would add its own session rules and test setup, which isn't worth it for one team's traffic.
 - **uv** pins the Python version and the packages.
-- **Ruff** lints and formats, **mypy** checks types in strict mode, and **import-linter** stops features importing each other. All three run in CI, with a small test for the [comment rule](https://github.com/joncripe/steel-ledger-infra/blob/main/docs/deterministic-checks.md#comments), which Ruff can't check.
+- **Ruff** lints and formats, **mypy** checks types in strict mode, and **import-linter** stops features importing each other. All three run in CI, with a [shared check](https://github.com/mostlybirds/pebble/blob/main/docs/comments.md) for the [comment rule](https://github.com/joncripe/steel-ledger-infra/blob/main/docs/deterministic-checks.md#comments), which Ruff can't check.
 
 ## Consequences
 - The language is new to the project, so this repo needs its own lint and type checks.

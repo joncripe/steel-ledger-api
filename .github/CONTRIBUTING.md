@@ -14,7 +14,10 @@ The app runs at <http://127.0.0.1:8000>, with its endpoints listed at [/docs](ht
 ```powershell
 uv run poe format
 uv run poe check
+npx "github:mostlybirds/pebble#cf5badd06c45933251fac19a96a90aac2638435b" comments
 ```
+
+The last one checks comments and needs Node.js 24 or newer. Keep its commit the same as the one in `ci.yml`.
 
 The tests need Postgres, which `uv run poe db` starts. They use their own database.
 

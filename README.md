@@ -43,7 +43,7 @@ Built so far: a container that connects to Postgres, its first migration, and th
 
 PR → checks → merge to main → dev migrates and deploys → smoke test → click to promote stage / prod
 
-PR checks: `Ruff` · `mypy` · `import-linter` · `pytest`
+PR checks: `Ruff` · `mypy` · `import-linter` · `pytest` · `comments`
 
 ## Built with AI
 
