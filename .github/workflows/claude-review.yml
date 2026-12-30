@@ -1,4 +1,4 @@
-# The review itself (prompt, model, spending cap) lives in steel-ledger-infra.
+# See https://github.com/joncripe/steel-ledger-infra/blob/main/.github/workflows/claude-review.yml
 name: Claude review
 
 on:
