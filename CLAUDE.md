@@ -8,7 +8,7 @@ The REST API for **The Steel Ledger**: Python (FastAPI), SQLAlchemy and Postgres
 
 - Project scope, repo map and contracts: [`steel-ledger-infra/docs/scope.md`](https://github.com/joncripe/steel-ledger-infra/blob/main/docs/scope.md)
 - API decisions: [`docs/adr`](./docs/adr)
-- Checks, comments and folder rules: [`steel-ledger-infra/docs/deterministic-checks.md`](https://github.com/joncripe/steel-ledger-infra/blob/main/docs/deterministic-checks.md)
+- Checks, comments and folder rules: [`steel-ledger-infra/docs/deterministic-guardrails.md`](https://github.com/joncripe/steel-ledger-infra/blob/main/docs/deterministic-guardrails.md)
 - Jira: project `TSL`, epic `TSL-40` (Web Portal MVP)
 
 ## Conventions
