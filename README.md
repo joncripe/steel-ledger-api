@@ -37,7 +37,7 @@ graph LR
     linkStyle default stroke:#a67c33,stroke-width:2px
 ```
 
-Built so far: a container that connects to Postgres, its first migration, and the checks every PR runs. Hosting on AWS is next, then features.
+Built so far: a container that connects to Postgres, its first migration, and the checks every PR runs. The API is hosted in dev on ECS Fargate, and features are next.
 
 ## How changes ship
 
