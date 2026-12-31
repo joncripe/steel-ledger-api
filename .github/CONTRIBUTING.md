@@ -14,10 +14,10 @@ The app runs at <http://127.0.0.1:8000>, with its endpoints listed at [/docs](ht
 ```powershell
 uv run poe format
 uv run poe check
-npx "github:mostlybirds/pebble#cf5badd06c45933251fac19a96a90aac2638435b" comments
+npx "github:mostlybirds/pebble#d7642baa3a7bf4d3fb253dbff7d24a8943812b0e" rules
 ```
 
-The last one checks comments and needs Node.js 24 or newer. Keep its commit the same as the one in `ci.yml`.
+The last one checks comments, the branch name and commit titles, and needs Node.js 24 or newer. Keep its commit the same as the one in `pebble.yml`.
 
 The tests need Postgres, which `uv run poe db` starts. They use their own database.
 
@@ -38,6 +38,7 @@ Ticket work is one commit with the key and a brief title: `TSL-123 Brief title`.
 
 ## Pull requests
 - Fill out the PR template.
+- Start the description with "In this PR I:" and a short list. `pebble / check` looks at that, the branch name, the commit titles and the comments in Terraform, Python and YAML files.
 - `main` is protected, and CI must pass before merging.
 - New architecturally significant decision? Add an ADR to [`docs/adr`](../docs/adr), don't only describe it in a PR.
 
